@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="transport.ui.MainController"
+      spacing="10" alignment="CENTER" style="-fx-padding: 20;">
+
+    <Label text="Управління залізничним транспортом" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <ComboBox fx:id="trainTypeComboBox" promptText="Тип потяга"/>
+        <TextField fx:id="trainNameField" promptText="Назва (напр. Експрес)"/>
+        <Button text="Створити потяг" onAction="#handleCreateTrain" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <Separator style="-fx-padding: 10 0 10 0;"/>
+
+    <Label text="Параметри вагона" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <HBox fx:id="wagonInputsHBox" spacing="10" alignment="CENTER">
+        <ComboBox fx:id="typeComboBox" promptText="Тип вагону"/>
+        <TextField fx:id="passengersField" promptText="Пасажири" prefWidth="90"/>
+        <TextField fx:id="baggageField" promptText="Вага (кг)" prefWidth="90"/>
+        <ComboBox fx:id="comfortComboBox" promptText="Комфорт"/>
+        <Button text="Додати" onAction="#handleAddWagon" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <Label fx:id="currentTrainLabel" text="Поточний потяг: Не створено" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <ListView fx:id="wagonListView" prefHeight="200" prefWidth="750"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Редагувати" onAction="#handleEditWagon" style="-fx-background-color: #FFC107;"/>
+        <Button text="Видалити" onAction="#handleDeleteWagon" style="-fx-background-color: #F44336; -fx-text-fill: white;"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+        <!-- ОСЬ ТУТ ДОДАНО fx:id="sortLabel" -->
+        <Label fx:id="sortLabel" text="Сортувати за комфортом:"/>
+        <Button text="↑" onAction="#handleSortAsc" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+        <Button text="↓" onAction="#handleSortDesc" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+        <Separator orientation="VERTICAL"/>
+        <ComboBox fx:id="searchTypeComboBox" promptText="Пошук за..."/>
+        <TextField fx:id="searchParam1Field" prefWidth="110"/>
+        <TextField fx:id="searchParam2Field" prefWidth="110"/>
+        <Button text="Знайти" onAction="#handleSearch" style="-fx-background-color: #9C27B0; -fx-text-fill: white;"/>
+        <Button text="Скинути" onAction="#handleResetSearch" />
+    </HBox>
+
+    <Label fx:id="statsLabel" text="Статистика відсутня" style="-fx-font-size: 14px;"/>
+</VBox>
